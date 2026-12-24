@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FoxOS สำหรับ Pico W</title>
+<style>
+:root{--bg:#14110f;--card:#211c18;--text:#f4ede6;--muted:#b9aca0;--fox:#ff8a2a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 system-ui,"Noto Sans Thai",sans-serif}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid #352d26;padding:10px 16px;display:flex;gap:18px;flex-wrap:wrap}
+a{color:var(--fox)}nav a{text-decoration:none}
+main{max-width:760px;margin:auto;padding:0 16px 60px}
+section{background:var(--card);border-radius:14px;padding:20px;margin-top:20px;scroll-margin-top:60px}
+header{text-align:center;padding:30px 0 0}
+pre{background:#0b0908;border-radius:8px;padding:12px;overflow-x:auto}
+header pre{display:inline-block;text-align:left;color:var(--fox)}
+.btn{display:inline-block;background:var(--fox);color:#14110f;padding:10px 18px;border-radius:10px;font-weight:700;text-decoration:none;margin:4px 6px 4px 0}
+details{margin:8px 0}summary{cursor:pointer;font-weight:600}
+footer{color:var(--muted);text-align:center;margin-top:24px}
+</style>
+</head>
+<body>
+<nav><a href="#home">หน้าแรก</a><a href="#download">ดาวน์โหลด</a><a href="#guide">วิธีติดตั้ง</a><a href="#help">ปรึกษา</a><a href="#credit">เครดิต</a></nav>
+<main>
+<header id="home">
+<pre>   /\    /\
+    0    0
+      ()
+      --
+    FOX OS</pre>
+<h1>FoxOS บน Raspberry Pi Pico W</h1>
+<p>เชลล์ผ่าน USB และ Bluetooth LE ต่อ WiFi ได้ ชื่อเครื่อง <b>foxpico</b></p>
+</header>
+
+<section id="download">
+<h2>ดาวน์โหลด</h2>
+<a class="btn" href="foxos.zip" download>FoxOS (.zip)</a>
+<a class="btn" href="https://micropython.org/download/RPI_PICO_W/">เฟิร์มแวร์ MicroPython (.uf2)</a>
+<p>ต้องแฟลชเฟิร์มแวร์ก่อน แล้วจึงติดตั้ง FoxOS</p>
+</section>
+
+<section id="guide">
+<h2>วิธีติดตั้ง</h2>
+<ol>
+<li>กดปุ่ม BOOTSEL ค้าง แล้วเสียบ USB เข้าคอม</li>
+<li>ลากไฟล์ .uf2 ลงไดรฟ์ RPI-RP2</li>
+<li>แตกไฟล์ FoxOS แล้วรัน<pre>pip install mpremote
+python install.py</pre></li>
+<li>เปิดเทอร์มินัลด้วย <code>python -m mpremote</code> แล้วตั้งรหัส BLE<pre>passwd รหัสของคุณ</pre></li>
+</ol>
+<p><b>BLE:</b> ใช้แอป Serial Bluetooth Terminal หรือ nRF Connect ต่อ foxpico แล้วส่งรหัส (ลงท้ายด้วย Newline)<br>
+<b>USB:</b> เข้าได้เลย ไม่ต้องใช้รหัส<br>
+<b>WiFi:</b> <code>wifi connect "ชื่อ" "รหัส"</code></p>
+<p>หมายเหตุ: BLE ไม่ได้เข้ารหัส อย่าใช้รหัสผ่านเดียวกับบัญชีอื่น</p>
+</section>
+
+<section id="help">
+<h2>ปรึกษา / แจ้งปัญหา</h2>
+<a class="btn" href="https://www.tiktok.com/@foxos_offical">TikTok @foxos_offical</a>
+<a class="btn" href="https://github.com/jrkp-lap/foxpico/issues">แจ้งปัญหาบน GitHub</a>
+<p>ตอนแจ้งปัญหา บอกรุ่นบอร์ด สิ่งที่ทำ และข้อความ error (ห้ามส่งรหัสผ่านหรือรหัส WiFi)</p>
+<details><summary>ขึ้น kernel panic</summary><p>ไฟล์ logo.txt หายหรืออ่านไม่ได้ กด Ctrl+C แล้วติดตั้งใหม่ ดูสาเหตุที่ 0/debug/error.log</p></details>
+<details><summary>ติดตั้งไม่สำเร็จ</summary><p>ปิด Thonny หรือโปรแกรมที่ใช้พอร์ตอยู่ และใช้สาย USB ที่ส่งข้อมูลได้</p></details>
+<details><summary>BLE ส่งแล้วเงียบ</summary><p>ตั้งแอปให้ส่ง LF หรือ CR+LF ต่อท้ายข้อความ</p></details>
+<details><summary>ลืมรหัส BLE</summary><p>ต่อ USB แล้วพิมพ์ passwd ตามด้วยรหัสใหม่</p></details>
+<details><summary>ต่อ WiFi ไม่ได้</summary><p>Pico W รองรับเฉพาะ 2.4 GHz ตรวจชื่อและรหัสอีกครั้ง</p></details>
+</section>
+
+<section id="credit">
+<h2>เครดิต</h2>
+<p><a href="https://www.tiktok.com/@tiktok101edits">tiktok101edits</a> · <a href="https://www.tiktok.com/@foxos_offical">@foxos_offical</a> · <a href="https://github.com/jrkp-lap">GitHub jrkp-lap</a></p>
+<p>ผลงานอื่น: <a href="https://jrkp-lap.github.io/kuan-chess/#home">KuanChess</a></p>
+</section>
+<footer>FoxOS 1.0</footer>
+</main>
+</body>
+</html>
